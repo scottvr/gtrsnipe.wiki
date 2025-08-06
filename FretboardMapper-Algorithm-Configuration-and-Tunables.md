@@ -11,8 +11,8 @@
 
 | Flag                | Default     | Description                                                                  |
 |---------------------|-------------|------------------------------------------------------------------------------|
-| `--tuning <NAME>`   | `STANDARD`  | Selects guitar tuning (open-string pitches).  Choices: `STANDARD`, `E_FLAT`, `DROP_D`, `OPEN_G`, `BASS_STANDARD`, `BASS_DROP_D`, `BASS_E_FLAT`, `SEVEN_STRING_STANDARD`, `BARITONE_B`, `BARITONE_A`, `BARITONE_C`, `C_SHARP`, `OPEN_C6`, `DROP_C`. :contentReference[oaicite:25]{index=25} |
-| `--max-fret <INT>`  | `24`        | Highest fret number considered on the virtual neck. :contentReference[oaicite:26]{index=26} |
+| `--tuning <NAME>`   | `STANDARD`  | Selects guitar tuning (open-string pitches).  Choices: `STANDARD`, `E_FLAT`, `DROP_D`, `OPEN_G`, `BASS_STANDARD`, `BASS_DROP_D`, `BASS_E_FLAT`, `SEVEN_STRING_STANDARD`, `BARITONE_B`, `BARITONE_A`, `BARITONE_C`, `C_SHARP`, `OPEN_C6`, `DROP_C`. |
+| `--max-fret <INT>`  | `24`        | Highest fret number considered on the virtual neck.  |
 
 ---
 
@@ -22,18 +22,18 @@ These parameters tune the internal cost function in `_score_fingering`:
 
 | Flag                                    | Default  | Effect                                                                                     |
 |-----------------------------------------|----------|--------------------------------------------------------------------------------------------|
-| `--fret-span-penalty <FLOAT>`           | `100.0`  | Cost per fret between highest & lowest note in a chord (wide stretches get big negative). :contentReference[oaicite:27]{index=27} |
-| `--movement-penalty <FLOAT>`            | `3.0`    | Cost per semitone difference between successive chord fingerings. :contentReference[oaicite:28]{index=28} |
-| `--string-switch-penalty <FLOAT>`       | `5.0`    | Cost per string change (symmetric difference) between chords. :contentReference[oaicite:29]{index=29} |
-| `--high-fret-penalty <FLOAT>`           | `5.0`    | Penalty multiplier for average-fret > sweet-spot high. :contentReference[oaicite:30]{index=30} |
-| `--low-string-high-fret-multiplier <FLOAT>` | `10.0` | Additional multiplier when high-fret penalty applies on low (thicker) strings. :contentReference[oaicite:31]{index=31} |
-| `--unplayable-fret-span <INT>`          | `4`      | Span above which a fingering is flagged unplayable (score = –1000). :contentReference[oaicite:32]{index=32} |
-| `--sweet-spot-bonus <FLOAT>`            | `0.5`    | Positive bonus if average fret lies between `--sweet-spot-low` and `--sweet-spot-high`. :contentReference[oaicite:33]{index=33} |
-| `--sweet-spot-low <INT>`                | `0`      | Lowest fret of the “sweet spot” range. :contentReference[oaicite:34]{index=34} |
-| `--sweet-spot-high <INT>`               | `12`     | Highest fret of the “sweet spot” range. :contentReference[oaicite:35]{index=35} |
-| `--ignore-open`                         | `false`  | Exclude open-string (fret 0) from span calculations; only fretted notes count. :contentReference[oaicite:36]{index=36} |
+| `--fret-span-penalty <FLOAT>`           | `100.0`  | Cost per fret between highest & lowest note in a chord (wide stretches get big negative).  |
+| `--movement-penalty <FLOAT>`            | `3.0`    | Cost per semitone difference between successive chord fingerings. |
+| `--string-switch-penalty <FLOAT>`       | `5.0`    | Cost per string change (symmetric difference) between chords. |
+| `--high-fret-penalty <FLOAT>`           | `5.0`    | Penalty multiplier for average-fret > sweet-spot high. |
+| `--low-string-high-fret-multiplier <FLOAT>` | `10.0` | Additional multiplier when high-fret penalty applies on low (thicker) strings.  |
+| `--unplayable-fret-span <INT>`          | `4`      | Span above which a fingering is flagged unplayable (score = –1000). |
+| `--sweet-spot-bonus <FLOAT>`            | `0.5`    | Positive bonus if average fret lies between `--sweet-spot-low` and `--sweet-spot-high`.  |
+| `--sweet-spot-low <INT>`                | `0`      | Lowest fret of the “sweet spot” range.  |
+| `--sweet-spot-high <INT>`               | `12`     | Highest fret of the “sweet spot” range. |
+| `--ignore-open`                         | `false`  | Exclude open-string (fret 0) from span calculations; only fretted notes count. |
 
-_All defaults correspond to `MapperConfig` fields in `config.py`._ :contentReference[oaicite:37]{index=37}
+_All defaults correspond to `MapperConfig` fields in `config.py`._ 
 
 ---
 
@@ -43,8 +43,8 @@ Controls how hammer-ons, pull-offs, legato, and taps get detected:
 
 | Flag                            | Default | Effect                                                                                   |
 |---------------------------------|---------|------------------------------------------------------------------------------------------|
-| `--legato-time-threshold <F>`   | `0.5`   | Max time (in beats) between two notes on same string to consider a hammer-on/pull-off. :contentReference[oaicite:38]{index=38} |
-| `--tapping-run-threshold <INT>` | `2`     | Minimum run length (consecutive non-pick events) in single-string mode to mark a TAP. :contentReference[oaicite:39]{index=39} |
+| `--legato-time-threshold <F>`   | `0.5`   | Max time (in beats) between two notes on same string to consider a hammer-on/pull-off.  |
+| `--tapping-run-threshold <INT>` | `2`     | Minimum run length (consecutive non-pick events) in single-string mode to mark a TAP. |
 
 ---
 
@@ -54,8 +54,8 @@ How simultaneous notes get grouped and cleaned before fingering:
 
 | Flag                                | Default  | Effect                                                                                     |
 |-------------------------------------|----------|--------------------------------------------------------------------------------------------|
-| `--dedupe`                          | `false`  | Remove duplicate pitches in a chord before mapping.  Maps to `deduplicate_pitches`. :contentReference[oaicite:40]{index=40} |
-| `--quantization-resolution <FLOAT>` | `0.125`  | Beat-grid resolution (e.g. `0.125`=8th-note) for grouping events into time bins. :contentReference[oaicite:41]{index=41} |
+| `--dedupe`                          | `false`  | Remove duplicate pitches in a chord before mapping.  Maps to `deduplicate_pitches`. |
+| `--quantization-resolution <FLOAT>` | `0.125`  | Beat-grid resolution (e.g. `0.125`=8th-note) for grouping events into time bins. |
 
 ---
 
@@ -65,7 +65,7 @@ Encourage open-string fingerings when available:
 
 | Flag                             | Default | Effect                                                                                     |
 |----------------------------------|---------|--------------------------------------------------------------------------------------------|
-| `--prefer-open`                  | `false` | Apply an extra penalty to any fretted note when the same pitch is playable open. :contentReference[oaicite:42]{index=42} |
+| `--prefer-open`                  | `false` | Apply an extra penalty to any fretted note when the same pitch is playable open. |
 | `--fretted-open-penalty <FLOAT>` | `20.0`  | Penalty amount per fretted-versus-open note.                                                |
 
 ---
