@@ -24,7 +24,7 @@ gtrsnipe tackles this not with a simple set of rules, but with a multi-constrain
 
 So, how does it calculate that score? It thinks like a guitarist. At least, it thinks like *this* guitarist.
 
-## The Secret Sauce: A Multi-Objective Scoring System
+## A Multi-Objective Scoring System
 
 The heart of the tool is a function that scores every potential fingering based on a combination of factors, each of which you can tune yourself, so that it thinks more like you.
 
