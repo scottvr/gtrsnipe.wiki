@@ -40,7 +40,7 @@ This is the most important part. gtrsnipe doesn't just look at one chord in isol
 
 - Movement Penalty: A big jump from the 2nd fret all the way to the 12th gets a penalty. Small, efficient movements are rewarded.
 - String Switch Penalty: It prefers fingerings that keep you on a similar set of strings, penalizing awkward, cross-string hops.
-- Contextual Span Check: This is the real secret weapon. It checks the fret span not just within one chord, but between the notes of the current chord and the previous one (count_fret_span_across_neighbors). This nips those impossible diagonal stretches in the bud.
+- Contextual Span Check: This is the real secret weapon. It checks the fret span not just within one chord, but between the notes of the current chord and the previous one (diagonal_span_penalty). This nips those impossible diagonal stretches in the bud.
 
 ### Rule #3: Let It Ring! (Musical Score)
 A good guitarist uses the instrument's resonance. gtrsnipe tries to do the same.
